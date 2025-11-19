@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}{% endblock %}
+
+
+{% block content %}
+<a href = "/" class="btn btn-primary">Home</a> <a href = "/products/" class="btn btn-primary">View all Products</a> <a href = "/orderhistory/" class="btn btn-primary">View your order history</a> 
+
+{% if empty %}
+    <p>Your shopping basket is empty, please add items to your basket to proceed with an order.</p>
+{% else %}
+    <table>
+        <tbody>
+            {% for item in sbi %}
+            <tr>
+                <td> <h3>  {{item.quantity}} {{item.product_id.name}}(s) - {{item.product_id.description }}</h3> </td>
+                <td><img src="{{item.product_id.product_image.url}}" /> </td> 
+                <td><h3>€{{ item.item_price }}</h3></td>
+                <td><a href="/removeitem/{{item.id}}" class="btn btn-primary">Remove</a> </td>
+                <td><a href="/additem/{{item.id}}" class="btn btn-primary">Add item</a> </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+<a href = "/order/" class="btn btn-primary">Order</a>
+
+{% endblock %}

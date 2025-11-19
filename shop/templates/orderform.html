@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Form{% endblock %}
+
+
+{% block content %}
+<a href = "/" class="btn btn-primary">Home</a> <a href = "/products/" class="btn btn-primary">View all Products</a> <a href = "/basket/" class="btn btn-primary">View your basket</a>  <a href = "/orderhistory/" class="btn btn-primary">View your order history</a> 
+
+
+<form method="POST", action=".">
+    {% csrf_token %}
+    {{ form.as_table }}
+    <button type="submit">Order</button>
+</form>
+
+    <table>
+        <tbody>
+            {% for item in sbi %}
+            <tr>
+                <td> <h3>  {{item.quantity}} {{item.product_id.name}}(s) - {{item.product_id.description }}</h3> </td>
+                <td><img src="{{item.product_id.product_image.url}}" /> </td> 
+                <td><h3>€{{ item.item_price }}</h3></td>
+            </tr>
+                
+            {% endfor %}
+        </tbody>
+        <h3> {{Order.total_price}} </h3>
+    </table>
+
+
+
+{% endblock %}

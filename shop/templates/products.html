@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+
+{% block content %}
+	 <a href = "/" class="btn btn-primary">Home</a> <a href = "/basket/" class="btn btn-primary">View basket</a> <a href = "/order/" class="btn btn-primary">Order</a> <a href = "/orderhistory/" class="btn btn-primary">Order history</a> 
+     <h1>Products</h1>
+	<li>
+        {% for p in products  %}
+            <li>{{ p.name }} - €{{p.price}} - {{p.description}}</li>
+            
+             <a href="/products/{{p.id}}">
+                 <img src="{{p.product_image.url}}" />
+            </a>
+            <a href = "/products/{{p.id}}/" class="btn btn-primary">View product</a>
+        {% endfor %}
+        </li>
+        
+
+{% endblock %}

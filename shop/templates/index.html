@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+
+{% block content %}
+	{% if user.is_authenticated %}
+	<a class="nav-link" href="#">Welcome, {{user.username}}</a>
+	<a href = "/logout/" class="btn btn-primary">Logout</a>
+	<a href = "/products/" class="btn btn-primary">Products</a>
+	<a href = "/basket/" class="btn btn-primary">View your Basket</a>
+	<a href = "/orderhistory/" class="btn btn-primary">View your order history</a>
+	{%else%}
+	<a href = "/login/" class="btn btn-primary">Login</a>
+	<a href = "/register/" class="btn btn-primary">register</a>
+	{%endif%}
+	<h1>Home</h1>
+{% endblock %}

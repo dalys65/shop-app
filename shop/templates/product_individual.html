@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %} {{product.name}} {% endblock %}
+
+
+{% block content %}
+{% if added %}
+    <h1> Added to basket</h1>
+{% endif %}
+<a href = "/" class="btn btn-primary">Home</a> <a href = "/products/" class="btn btn-primary">View all Products</a> <a href = "/basket/" class="btn btn-primary">View your basket</a>
+<h1>{{product.name}} - €{{product.price}}</h1>
+<img src="{{product.product_image.url}}" />
+<p>
+    <h2>{{product.description}}</h2>
+<a href="/addbasket/{{product.id}}/" class="btn btn-primary">Add to basket €{{product.price}}</a>
+</p>
+
+
+{% endblock %}
